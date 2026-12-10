@@ -30,6 +30,16 @@ a: , a.
 
 Program(PrimitiveNoun,PrimitiveVerb,PrimitiveNoun)
 
+# Constant verbs
+
+g=: __:
+g 5
+h=: _:
+
+==>
+
+Program(VerbDefinition,Copula,PrimitiveVerb,VerbName,Number,VerbDefinition,Copula,PrimitiveVerb)
+
 # Comments
 
 NB. a comment
