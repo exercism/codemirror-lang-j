@@ -1,0 +1,100 @@
+# Explicit verb
+
+double=: monad define
+  2 * y
+)
+
+==>
+
+Program(VerbDefinition,Copula,Explicit(ExplicitOpen,Number,PrimitiveVerb,Argument,ExplicitClose))
+
+# Explicit definition by number
+
+add=: 4 : 0
+  x + y
+)
+
+==>
+
+Program(VerbDefinition,Copula,Explicit(ExplicitOpen,Argument,PrimitiveVerb,Argument,ExplicitClose))
+
+# Explicit noun
+
+usage=: 0 : 0
+Any text, even 'unbalanced
+)
+
+==>
+
+Program(NounDefinition,Copula,ExplicitNoun(NounOpen,NounText,ExplicitClose))
+
+# Definition inside parentheses
+
+lines=: <;._2 (0 : 0)
+one
+two
+)
+
+==>
+
+Program(NounDefinition,Copula,PrimitiveVerb,PrimitiveConjunction,Number,ExplicitNoun(NounOpen,NounText,ExplicitClose))
+
+# Note
+
+Note 'about'
+Free text (here
+)
+
+==>
+
+Program(ExplicitNoun(NounOpen,String,NounText,ExplicitClose))
+
+# Direct definition
+
+square=: {{ y * y }}
+
+==>
+
+Program(VerbDefinition,Copula,Direct(DirectOpen,Argument,PrimitiveVerb,Argument,"}}"))
+
+# Multi-line direct definition
+
+size=: {{
+  if. 0 = y do. 0 return. end.
+  %: y
+}}
+
+==>
+
+Program(VerbDefinition,Copula,Direct(DirectOpen,Block(BlockOpen,Number,PrimitiveVerb,Argument,BlockMiddle,Number,Keyword,BlockClose),PrimitiveVerb,Argument,"}}"))
+
+# Direct definition with a type
+
+recite=: {{)m
+  y
+}}
+
+==>
+
+Program(VerbDefinition,Copula,Direct(DirectOpen,Argument,"}}"))
+
+# Direct noun
+
+fly=: {{)nI know an old lady.
+She swallowed a fly.
+}}
+
+==>
+
+Program(NounDefinition,Copula,DirectNoun(DirectNounOpen,DirectText,"}}"))
+
+# Direct definitions nest
+
+outer=: {{
+  inner=. {{ x + y }}
+  1 inner y
+}}
+
+==>
+
+Program(VerbDefinition,Copula,Direct(DirectOpen,VerbDefinition,Copula,Direct(DirectOpen,Argument,PrimitiveVerb,Argument,"}}"),Number,VerbName,Argument,"}}"))
