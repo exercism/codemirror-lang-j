@@ -42,16 +42,18 @@ export const jLanguage = LRLanguage.define({
         Block: blockIndent(blockDivider),
         Parenthesized: delimitedIndent({ closing: ")", align: false }),
         // Text keeps whatever indentation its author gave it.
-        "ExplicitNoun DirectNoun": () => null,
+        "ExplicitNoun Note DirectNoun": () => null,
       }),
       foldNodeProp.add({
         Explicit: foldBlock("ExplicitClose"),
-        ExplicitNoun: foldBlock("ExplicitClose"),
+        "ExplicitNoun Note": foldBlock("ExplicitClose"),
         Block: foldBlock("BlockClose"),
         "Direct DirectNoun": foldInside,
       }),
       styleTags({
         "Comment Shebang": t.lineComment,
+        // The whole of a note is a comment, with its title and closing `)`.
+        "Note!": t.blockComment,
         "String NounText DirectText": t.string,
         Number: t.number,
         Name: t.variableName,

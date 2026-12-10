@@ -114,4 +114,5 @@ test("nothing is offered in strings, comments, numbers and text", async () => {
   expect(await labelsAt("e3=: 1\n1e3‸")).toEqual([]);
   expect(await labelsAt("total=: 0\nx=: 0 : 0\nto‸\n)")).toEqual([]);
   expect(await labelsAt("total=: 0\nx=: {{)nto‸}}")).toEqual([]);
+  expect(await labelsAt("total=: 0\nNote 'n'\nto‸\n)")).toEqual([]);
 });

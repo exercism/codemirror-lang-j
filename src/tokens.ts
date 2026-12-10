@@ -18,6 +18,7 @@ import {
   Copula,
   ExplicitOpen,
   NounOpen,
+  NoteOpen,
   ExplicitClose,
   NounText,
   DirectOpen,
@@ -92,7 +93,7 @@ function skipSpace(input: InputStream, offset: number) {
 }
 
 type Word =
-  | { type: "space" | "newline" | "comment" | "string" | "(" | ")" | "copula" | "close" | "other"; length: number }
+  | { type: "space" | "newline" | "comment" | "string" | "(" | ")" | "copula" | "close" | "note" | "other"; length: number }
   | { type: "number" | "name" | "control"; length: number; text: string }
   | { type: "primitive"; length: number; pos: PartOfSpeech }
   | { type: "explicit"; length: number; pos: PartOfSpeech }
@@ -149,7 +150,7 @@ function readWord(input: InputStream, offset: number): Word {
       const explicit = explicitAfter(input, end, text);
       if (explicit) return { type: "explicit", length: explicit - offset, pos: definitionTypes[text] ?? "V" };
       // `Note 'title'` reads the lines after it as a comment, up to a `)`.
-      if (text == "Note" && !copulaAfter(input, end)) return { type: "explicit", length: 4, pos: "N" };
+      if (text == "Note" && !copulaAfter(input, end)) return { type: "note", length: 4 };
       return { type: "name", length: end - offset, text };
     }
     if (text.startsWith("NB.")) {
@@ -458,6 +459,9 @@ function assignedPart(input: InputStream, offset: number, scope: Scope): PartOfS
         groups.pop();
         groups[groups.length - 1].push(partOfSentence(group) ?? "N");
         break;
+      case "note":
+        group.push("V");
+        break;
       case "other":
         break;
     }
@@ -592,6 +596,8 @@ export const jTokens = new ExternalTokenizer(
         return input.acceptToken(Copula, word.length);
       case "explicit":
         return input.acceptToken(word.pos == "N" ? NounOpen : ExplicitOpen, word.length);
+      case "note":
+        return input.acceptToken(NoteOpen, word.length);
       case "open":
         return input.acceptToken(word.kind == "n" ? DirectNounOpen : DirectOpen, word.length);
       case "close":

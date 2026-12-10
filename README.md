@@ -34,7 +34,7 @@ new EditorView({
 ## What it does
 
 - It highlights comments, strings, numbers, the primitives (with verbs apart from adverbs and conjunctions), the copulas `=.` and `=:`, the names that are assigned, the names that hold verbs, adverbs or conjunctions, the arguments `x`, `y`, `u`, `v`, `m` and `n` inside a definition, and the control words such as `if.` and `end.`.
-- It reads the text of `0 : 0`, `noun define`, `Note` and `{{)n ... }}` as text.
+- It reads the text of `0 : 0`, `noun define` and `{{)n ... }}` as text, and a `Note` block as a comment.
 - It indents the lines inside explicit definitions such as `monad define`, direct definitions such as `{{ ... }}`, and control structures such as `if. ... end.`, and it folds the same blocks.
 - Its autocompletion offers:
   - the names assigned in the file that are in scope at the cursor. Names assigned with `=:` are offered everywhere. Names assigned with `=.` inside a definition are offered inside that definition, below their assignment. Names in a string before a copula, as in `'year month'=. y`, and the variable of a `for_item.` loop count as well.
