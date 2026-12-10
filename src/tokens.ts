@@ -125,7 +125,8 @@ function readWord(input: InputStream, offset: number): Word {
   if (ch == Ch.ParenOpen) return { type: "(", length: 1 };
   if (ch == Ch.ParenClose) return { type: ")", length: 1 };
 
-  if (isDigit(ch) || (ch == Ch.Underscore && !isInflection(input.peek(offset + 1)))) {
+  // `_` is infinity, `__` minus infinity and `_.` indeterminate.
+  if (isDigit(ch) || ch == Ch.Underscore) {
     let end = offset + 1;
     while (isWordChar(input.peek(end)) || input.peek(end) == Ch.Dot) end++;
     if (input.peek(end) == Ch.Colon) {

@@ -10,7 +10,7 @@ function partsOfSpeech(table: { [P in PartOfSpeech]: string }) {
 
 /// The primitives, by spelling.
 export const primitives = partsOfSpeech({
-  N: "a. a: _.",
+  N: "a. a:",
   V: `= < <. <: > >. >: _: + +. +: * *. *: - -. -: % %. %: ^ ^. $ $. $: ~. ~: | |. |:
     , ,. ,: ; ;: # #. #: ! /: \\: [ [: ] { {. {: {:: }. }: ". ": ? ?. A. C. e. E. i. i: I.
     j. L. o. p. p.. p: q: r. s: T. u: x: Z: u. v.

@@ -79,6 +79,10 @@ test("a name is tagged as a definition where it is assigned", () => {
   expect(classes("fly=: {{)nI know\n}}")["I know\n"]).toBe("string");
 });
 
+test("indeterminate is tagged as a number", () => {
+  expect(classes("a=: 1 _. 2")["_."]).toBe("number");
+});
+
 function indentAt(code: string) {
   const pos = code.indexOf("‸");
   const doc = code.slice(0, pos) + code.slice(pos + 1);
