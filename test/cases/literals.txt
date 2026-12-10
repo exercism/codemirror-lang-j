@@ -1,0 +1,49 @@
+# Numbers
+
+1 2.5 _3 _ __ 1e3 16b1f 1r3 2j1 123x
+
+==>
+
+Program(Number,Number,Number,Number,Number,Number,Number,Number,Number,Number)
+
+# Strings
+
+'it''s' 'two words' ''
+
+==>
+
+Program(String,String,String)
+
+# Unfinished string
+
+x =: 'open
+
+==>
+
+Program(NounDefinition,Copula,String)
+
+# Primitive nouns
+
+a: , a.
+
+==>
+
+Program(PrimitiveNoun,PrimitiveVerb,PrimitiveNoun)
+
+# Comments
+
+NB. a comment
+x =: 1 NB. one
+
+==>
+
+Program(Comment,NounDefinition,Copula,Number,Comment)
+
+# Noun definitions
+
+ALLG=: 'eggs';'peanuts';'shellfish'
+PLANETS=: ;: 'Mercury Venus Earth'
+
+==>
+
+Program(NounDefinition,Copula,String,PrimitiveVerb,String,PrimitiveVerb,String,NounDefinition,Copula,PrimitiveVerb,String)

@@ -4,7 +4,10 @@
     "": {
       "name": "@exercism/codemirror-lang-j",
       "dependencies": {
+        "@codemirror/autocomplete": "^6.18.0",
         "@codemirror/language": "^6.10.1",
+        "@codemirror/state": "^6.4.0",
+        "@lezer/common": "^1.2.0",
         "@lezer/highlight": "^1.2.0",
         "@lezer/lr": "^1.4.0",
       },

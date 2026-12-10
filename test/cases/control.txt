@@ -1,0 +1,75 @@
+# If
+
+f=: monad define
+  if. y > 0 do.
+    1
+  elseif. y < 0 do.
+    _1
+  else.
+    0
+  end.
+)
+
+==>
+
+Program(VerbDefinition,Copula,Explicit(ExplicitOpen,Block(BlockOpen,Argument,PrimitiveVerb,Number,BlockMiddle,Number,BlockMiddle,Argument,PrimitiveVerb,Number,BlockMiddle,Number,BlockMiddle,Number,BlockClose),ExplicitClose))
+
+# For
+
+f=: monad define
+  for_item. y do.
+    echo item
+  end.
+)
+
+==>
+
+Program(VerbDefinition,Copula,Explicit(ExplicitOpen,Block(BlockOpen,Argument,BlockMiddle,VerbName,Name,BlockClose),ExplicitClose))
+
+# Select
+
+f=: monad define
+  select. y
+  case. 1 do. 'one'
+  fcase. 2 do.
+  case. 3 do. 'few'
+  end.
+)
+
+==>
+
+Program(VerbDefinition,Copula,Explicit(ExplicitOpen,Block(BlockOpen,Argument,BlockMiddle,Number,BlockMiddle,String,BlockMiddle,Number,BlockMiddle,BlockMiddle,Number,BlockMiddle,String,BlockClose),ExplicitClose))
+
+# Try
+
+f=: monad define
+  try. 1 % y catch. 0 end.
+)
+
+==>
+
+Program(VerbDefinition,Copula,Explicit(ExplicitOpen,Block(BlockOpen,Number,PrimitiveVerb,Argument,BlockMiddle,Number,BlockClose),ExplicitClose))
+
+# While and other control words
+
+f=: monad define
+  while. y > 0 do.
+    y =. y - 1
+    if. y = 5 do. break. end.
+  end.
+  assert. y = 0
+  return.
+)
+
+==>
+
+Program(VerbDefinition,Copula,Explicit(ExplicitOpen,Block(BlockOpen,Argument,PrimitiveVerb,Number,BlockMiddle,NounDefinition,Copula,Argument,PrimitiveVerb,Number,Block(BlockOpen,Argument,PrimitiveVerb,Number,BlockMiddle,Keyword,BlockClose),BlockClose),Keyword,Argument,PrimitiveVerb,Number,Keyword,ExplicitClose))
+
+# Shebang
+
+#! /usr/bin/env jconsole
+echo 'hi'
+
+==>
+
+Program(Shebang,VerbName,String)

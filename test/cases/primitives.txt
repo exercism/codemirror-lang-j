@@ -1,0 +1,50 @@
+# Verbs, adverbs and conjunctions
+
++/ % #
+
+==>
+
+Program(PrimitiveVerb,PrimitiveAdverb,PrimitiveVerb,PrimitiveVerb)
+
+# Inflected primitives
+
+i. 10
+x {:: y
+f &.: g
+1 2 3 e. 2
+
+==>
+
+Program(PrimitiveVerb,Number,Name,PrimitiveVerb,Name,Name,PrimitiveConjunction,Name,Number,Number,Number,PrimitiveVerb,Number)
+
+# Constant verbs
+
+0: _1: _:
+
+==>
+
+Program(PrimitiveVerb,PrimitiveVerb,PrimitiveVerb)
+
+# A cap in a fork
+
+[: +/ *:
+
+==>
+
+Program(PrimitiveVerb,PrimitiveVerb,PrimitiveAdverb,PrimitiveVerb)
+
+# Gerunds and agenda
+
+-:`(1 + 3&*) @. (2&|)
+
+==>
+
+Program(PrimitiveVerb,PrimitiveConjunction,Parenthesized("(",Number,PrimitiveVerb,Number,PrimitiveConjunction,PrimitiveVerb,")"),PrimitiveConjunction,Parenthesized("(",Number,PrimitiveConjunction,PrimitiveVerb,")"))
+
+# Rank and power
+
+<"1 f^:_1
+
+==>
+
+Program(PrimitiveVerb,PrimitiveConjunction,Number,Name,PrimitiveConjunction,Number)

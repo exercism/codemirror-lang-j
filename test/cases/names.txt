@@ -1,0 +1,62 @@
+# Tacit verbs
+
+leapYear=: [: -.@-:/ 0 = 4 100 400&|
+to_rna=: 'UGCA' {~ 'ACGT'&i.
+
+==>
+
+Program(VerbDefinition,Copula,PrimitiveVerb,PrimitiveVerb,PrimitiveConjunction,PrimitiveVerb,PrimitiveAdverb,Number,PrimitiveVerb,Number,Number,Number,PrimitiveConjunction,PrimitiveVerb,VerbDefinition,Copula,String,PrimitiveVerb,PrimitiveAdverb,String,PrimitiveConjunction,PrimitiveVerb)
+
+# References to verbs defined above
+
+double=: +:
+quad=: double @ double
+quad 3
+
+==>
+
+Program(VerbDefinition,Copula,PrimitiveVerb,VerbDefinition,Copula,VerbName,PrimitiveConjunction,VerbName,VerbName,Number)
+
+# Library names
+
+abbreviate=: (toupper@{. every) @: (' -,;:_'&cutopen)
+
+==>
+
+Program(VerbDefinition,Copula,Parenthesized("(",VerbName,PrimitiveConjunction,PrimitiveVerb,AdverbName,")"),PrimitiveConjunction,Parenthesized("(",String,PrimitiveConjunction,VerbName,")"))
+
+# Local and global assignment
+
+total =. 0
+count =: 1
+
+==>
+
+Program(NounDefinition,Copula,Number,NounDefinition,Copula,Number)
+
+# Several names at once
+
+'year month day' =: y
+
+==>
+
+Program(String,Copula,Name)
+
+# Chained assignment
+
+a =: b =: +/
+
+==>
+
+Program(VerbDefinition,Copula,VerbDefinition,Copula,PrimitiveVerb,PrimitiveAdverb)
+
+# Adverbs and conjunctions
+
+each_item=: 1 : 'u"0'
+twice=: {{ u@u }}
+compose=: {{ u@v }}
++: twice 3
+
+==>
+
+Program(AdverbDefinition,Copula,Number,PrimitiveConjunction,String,AdverbDefinition,Copula,Direct(DirectOpen,Argument,PrimitiveConjunction,Argument,"}}"),ConjunctionDefinition,Copula,Direct(DirectOpen,Argument,PrimitiveConjunction,Argument,"}}"),PrimitiveVerb,AdverbName,Number)

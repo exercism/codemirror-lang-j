@@ -1,30 +1,89 @@
-@top Program { expression* }
+@top Program { Shebang? body }
 
-@skip { LineComment | whitespace }
+@context trackScope from "./tokens"
 
-expression {
-  literal
+@skip { space | Comment }
+
+body { (newline | statement)* }
+
+statement { item | Block | Keyword }
+
+Block { BlockOpen (newline | statement | BlockMiddle)* BlockClose }
+
+item {
+  Number |
+  String |
+  Name |
+  Argument |
+  VerbName |
+  AdverbName |
+  ConjunctionName |
+  NounDefinition |
+  VerbDefinition |
+  AdverbDefinition |
+  ConjunctionDefinition |
+  PrimitiveNoun |
+  PrimitiveVerb |
+  PrimitiveAdverb |
+  PrimitiveConjunction |
+  Copula |
+  Parenthesized |
+  Explicit |
+  ExplicitNoun |
+  Direct |
+  DirectNoun
 }
 
-literal {
-  BooleanLiteral |
-  IntegerLiteral |  
-  FloatingPointLiteral
+Parenthesized { "(" item* ")" }
+
+Explicit { ExplicitOpen body ExplicitClose }
+
+ExplicitNoun { NounOpen item* NounText ExplicitClose }
+
+Direct { DirectOpen body DirectClose }
+
+DirectNoun { DirectNounOpen DirectText? DirectClose }
+
+@external tokens jTokens from "./tokens" {
+  Name,
+  Argument,
+  VerbName,
+  AdverbName,
+  ConjunctionName,
+  NounDefinition,
+  VerbDefinition,
+  AdverbDefinition,
+  ConjunctionDefinition,
+  Number,
+  PrimitiveNoun,
+  PrimitiveVerb,
+  PrimitiveAdverb,
+  PrimitiveConjunction,
+  Copula,
+  ExplicitOpen,
+  NounOpen,
+  ExplicitClose,
+  NounText,
+  DirectOpen,
+  DirectNounOpen,
+  DirectClose[@name="}}"],
+  DirectText,
+  BlockOpen,
+  BlockMiddle,
+  BlockClose,
+  Keyword,
+  Shebang
 }
 
 @tokens {
-  whitespace { @whitespace+ }  
-  digit { @digit }
+  space { $[ \t ]+ }
+  newline { "\r"? "\n" | "\r" }
 
-  IntegerLiteral { digit+ }
+  Comment { "NB." ![\n\r]* }
 
-  FloatingPointLiteral { digit+ "." digit+ }
+  String { "'" (!['\n\r] | "''")* "'"? }
 
-  BooleanLiteral { "true" | "false" }
-
-  @precedence { FloatingPointLiteral, IntegerLiteral }
-
-  LineComment { "//" ![\n]* }
+  "(" ")"
 }
 
 @detectDelim

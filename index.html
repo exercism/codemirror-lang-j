@@ -11,22 +11,29 @@
             import { EditorView, basicSetup } from "codemirror";
             import { j } from "./src/index.ts";
 
-            const doc = `
-      # Booleans
+            const doc = `NB. Each row of a diamond of letters
+rows=: {{
+  alphabet =. (>: _65 + a. i. y) {. 65 }. a.
+  if. 0 = # alphabet do. '' return. end.
+  right =. (=/~ i. # alphabet) {"1 ' ' ,. alphabet
+  left =. }:@|."1 right
+  (}:@|. , ]) left ,. right
+}}
 
-      true
-      false
+leapYear=: [: -.@-:/ 0 = 4 100 400&|
 
-      # Integers
+total=: monad define
+  sum =. 0
+  for_item. y do.
+    sum =. sum + item
+  end.
+  sum
+)
 
-      5
-      1000
-
-      # Floating-point numbers
-
-      3.2
-      1.134123
-      `
+greeting=: {{)nHello,
+World!
+}}
+`
 
             new EditorView({
               doc: doc,
