@@ -84,6 +84,7 @@ Run `bun run prepare` to build the package into `dist`.
 Run `bun run test`. It builds the package and then runs the tests in `test/`.
 
 - `test/cases/*.txt` hold the grammar tests, in [Lezer's test format](https://lezer.codemirror.net/docs/guide/#running-the-grammar).
+  `fixtures.txt` and `examples.txt` hold the same J code as the tests of [highlightjs-j](https://github.com/exercism/highlightjs-j).
 - `test/completion.test.ts` checks what the completion offers at a given position.
 - `test/editor.test.ts` checks highlighting, indentation and folding.
 

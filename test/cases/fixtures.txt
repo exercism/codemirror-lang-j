@@ -1,0 +1,217 @@
+# Comments
+
+NB. A comment on its own line
+x=: 1 NB. a comment after code
+y=: 'NB. not a comment' NB. but this is
+z=: xNB. + 1
+NB.
+Note 'A note'
+Everything up to a line holding only ) is a comment,
+including 'quotes', NB. and ) inside a line.
+)
+w=: 2
+
+==>
+
+Program(Comment,NounDefinition,Copula,Number,Comment,NounDefinition,Copula,String,Comment,NounDefinition,Copula,Name,PrimitiveVerb,Number,Comment,Note(NoteOpen,String,NounText,ExplicitClose),NounDefinition,Copula,Number)
+
+# Control words
+
+check=: {{
+  if. y < 0 do.
+    _1
+  elseif. y = 0 do.
+    0
+  else.
+    1
+  end.
+}}
+loop=: 3 : 0
+  for_i. i. y do.
+    if. i > 5 do. break. end.
+    continue.
+  end.
+  for. y do. echo 'tick' end.
+  while. y > 0 do. y=. <: y end.
+  whilst. 0 do. end.
+  select. y
+  case. 1 do. 'one'
+  fcase. 2 do.
+  case. 3;4 do. 'few'
+  end.
+  try. 1 % 0 catch. 0 catchd. 1 catcht. 2 end.
+  goto_done.
+  label_done.
+  assert. y >: 0
+  throw.
+  return.
+)
+
+==>
+
+Program(VerbDefinition,Copula,Direct(DirectOpen,Block(BlockOpen,Argument,PrimitiveVerb,Number,BlockMiddle,Number,BlockMiddle,Argument,PrimitiveVerb,Number,BlockMiddle,Number,BlockMiddle,Number,BlockClose),"}}"),VerbDefinition,Copula,Explicit(ExplicitOpen,Block(BlockOpen,PrimitiveVerb,Argument,BlockMiddle,Block(BlockOpen,Name,PrimitiveVerb,Number,BlockMiddle,Keyword,BlockClose),Keyword,BlockClose),Block(BlockOpen,Argument,BlockMiddle,VerbName,String,BlockClose),Block(BlockOpen,Argument,PrimitiveVerb,Number,BlockMiddle,NounDefinition,Copula,PrimitiveVerb,Argument,BlockClose),Block(BlockOpen,Number,BlockMiddle,BlockClose),Block(BlockOpen,Argument,BlockMiddle,Number,BlockMiddle,String,BlockMiddle,Number,BlockMiddle,BlockMiddle,Number,PrimitiveVerb,Number,BlockMiddle,String,BlockClose),Block(BlockOpen,Number,PrimitiveVerb,Number,BlockMiddle,Number,BlockMiddle,Number,BlockMiddle,Number,BlockClose),Keyword,Keyword,Keyword,Argument,PrimitiveVerb,Number,Keyword,Keyword,ExplicitClose))
+
+# Direct definitions
+
+square=: {{ y * y }}
+add=: {{ x + y }}
+twice=: {{ u u y }}
+atop=: {{ u v y }}
+outer=: {{ {{ y + 1 }} y }}
+monadic=: {{)m
+  y
+}}
+dyadic=: {{)d
+  x , y
+}}
+verbs=: {{)v y }}
+adverbs=: {{)a u/ }}
+conjunctions=: {{)c u@v }}
+applied=: {{ y + 1 }} 3
+first=: {{ 0 { y }} {.@]
+x=: {{ x + y }}
+amend=: 1 (0)} y
+
+==>
+
+Program(VerbDefinition,Copula,Direct(DirectOpen,Argument,PrimitiveVerb,Argument,"}}"),VerbDefinition,Copula,Direct(DirectOpen,Argument,PrimitiveVerb,Argument,"}}"),AdverbDefinition,Copula,Direct(DirectOpen,Argument,Argument,Argument,"}}"),ConjunctionDefinition,Copula,Direct(DirectOpen,Argument,Argument,Argument,"}}"),VerbDefinition,Copula,Direct(DirectOpen,Direct(DirectOpen,Argument,PrimitiveVerb,Number,"}}"),Argument,"}}"),VerbDefinition,Copula,Direct(DirectOpen,Argument,"}}"),VerbDefinition,Copula,Direct(DirectOpen,Argument,PrimitiveVerb,Argument,"}}"),VerbDefinition,Copula,Direct(DirectOpen,Argument,"}}"),AdverbDefinition,Copula,Direct(DirectOpen,Argument,PrimitiveAdverb,"}}"),ConjunctionDefinition,Copula,Direct(DirectOpen,Argument,PrimitiveConjunction,Argument,"}}"),NounDefinition,Copula,Direct(DirectOpen,Argument,PrimitiveVerb,Number,"}}"),Number,VerbDefinition,Copula,Direct(DirectOpen,Number,PrimitiveVerb,Argument,"}}"),PrimitiveVerb,PrimitiveConjunction,PrimitiveVerb,VerbDefinition,Copula,Direct(DirectOpen,Argument,PrimitiveVerb,Argument,"}}"),NounDefinition,Copula,Number,Parenthesized("(",Number,")"),PrimitiveAdverb,Name)
+
+# Explicit definitions
+
+square=: 3 : 0
+  y * y
+)
+
+add=: dyad define
+  x + y
+)
+
+both=: verb define
+  - y
+:
+  x - y
+)
+
+twice=: adverb define
+  u u y
+)
+
+atop=: conjunction define
+  u v y
+)
+
+double=: monad define NB. a comment after define
+  2 * y
+)
+
+plus=: 4 : 'x + y'
+each_twice=: 1 : 'u u y'
+negate=: 13 : '- y'
+
+  indented=: monad define
+    y
+  )
+
+  (y)
+x + y
+
+==>
+
+Program(VerbDefinition,Copula,Explicit(ExplicitOpen,Argument,PrimitiveVerb,Argument,ExplicitClose),VerbDefinition,Copula,Explicit(ExplicitOpen,Argument,PrimitiveVerb,Argument,ExplicitClose),VerbDefinition,Copula,Explicit(ExplicitOpen,PrimitiveVerb,Argument,PrimitiveConjunction,Argument,PrimitiveVerb,Argument,ExplicitClose),AdverbDefinition,Copula,Explicit(ExplicitOpen,Argument,Argument,Argument,ExplicitClose),ConjunctionDefinition,Copula,Explicit(ExplicitOpen,Argument,Argument,Argument,ExplicitClose),VerbDefinition,Copula,Explicit(ExplicitOpen,Comment,Number,PrimitiveVerb,Argument,ExplicitClose),VerbDefinition,Copula,Number,PrimitiveConjunction,String,AdverbDefinition,Copula,Number,PrimitiveConjunction,String,VerbDefinition,Copula,Number,PrimitiveConjunction,String,VerbDefinition,Copula,Explicit(ExplicitOpen,Argument,ExplicitClose),Parenthesized("(",Name,")"),Name,PrimitiveVerb,Name)
+
+# Names
+
+require 'strings'
+load 'bob.ijs'
+cocurrent 'robot'
+obj=: 'x' conew 'robot'
+name__obj
+name_robot_
+LF , CR , TAB
+echo each 1 2 3
+smoutput 'x'
+assert 1 = 1
+'a b'=: 1 2
+my_name1=: x , y
+count=: # y
+
+==>
+
+Program(VerbName,String,VerbName,String,VerbName,String,NounDefinition,Copula,String,VerbName,String,Name,Name,Name,PrimitiveVerb,Name,PrimitiveVerb,Name,VerbName,AdverbName,Number,Number,Number,VerbName,String,VerbName,Number,PrimitiveVerb,Number,String,Copula,Number,Number,NounDefinition,Copula,Name,PrimitiveVerb,Name,NounDefinition,Copula,PrimitiveVerb,Name)
+
+# Noun definitions
+
+text=: 0 : 0
+Everything here is text: 'quotes', NB. comments, if. and {{ }}.
+  Indented lines too.
+)
+
+empty=: 0 : 0
+)
+
+lines=: noun define
+one
+two
+)
+
+0 : 0 NB. text that nobody names
+  Usage notes
+)
+after=: 1
+
+==>
+
+Program(NounDefinition,Copula,ExplicitNoun(NounOpen,NounText,ExplicitClose),NounDefinition,Copula,ExplicitNoun(NounOpen,NounText,ExplicitClose),NounDefinition,Copula,ExplicitNoun(NounOpen,NounText,ExplicitClose),ExplicitNoun(NounOpen,Comment,NounText,ExplicitClose),NounDefinition,Copula,Number)
+
+# Numbers
+
+a=: 0 1 42 3.14 0.5
+b=: _1 _2.5 _0.1
+c=: _ __ _.
+d=: 1e3 1e_3 2.5E2
+e=: 1j2 3j_4 1ad90 1ar1
+f=: 1r3 2p1 1x1 123x
+g=: 16bff 2b1010 _16b7f
+h=: 0: 1: _1: 9: _: __:
+i=: i.0 1{.y 2}.x
+
+==>
+
+Program(NounDefinition,Copula,Number,Number,Number,Number,Number,NounDefinition,Copula,Number,Number,Number,NounDefinition,Copula,Number,Number,Number,NounDefinition,Copula,Number,Number,Number,NounDefinition,Copula,Number,Number,Number,Number,NounDefinition,Copula,Number,Number,Number,Number,NounDefinition,Copula,Number,Number,Number,VerbDefinition,Copula,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,NounDefinition,Copula,PrimitiveVerb,Number,Number,PrimitiveVerb,Name,Number,PrimitiveVerb,Name)
+
+# Primitives
+
+mean=: +/ % #
+a=: = < <. <: > >. >: + +. +: * *. *: - -. -: % %. %: ^ ^. $ $. $: ~. ~: | |. |: , ,. ,: ; ;: # #. #: ! /: \: [ [: ] { {. {: {:: }. }: ". ": ? ?.
+b=: ~ / /. /.. \ \. } ^: . .. .: : :. :: ;. !. !: [. ]. ]: " ` `: @ @. @: & &. &: &.:
+c=: A. C. e. E. i. i: I. j. L. o. p. p.. p: q: r. s: T. u: x: Z:
+d=: b. d. D. D: f. F. F.. F.: F: F:. F:: H. L: M. S: t.
+e=: a. a:
+f=: +/ . * ~:/ . *
+g=: <;._1 (<"1) 3!:12 0&{ (+:@+)"0 1
+x=. 1
+x =: 2
+
+==>
+
+Program(VerbDefinition,Copula,PrimitiveVerb,PrimitiveAdverb,PrimitiveVerb,PrimitiveVerb,VerbDefinition,Copula,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,NounDefinition,Copula,PrimitiveAdverb,PrimitiveAdverb,PrimitiveAdverb,PrimitiveAdverb,PrimitiveAdverb,PrimitiveAdverb,PrimitiveAdverb,PrimitiveConjunction,PrimitiveConjunction,PrimitiveConjunction,PrimitiveConjunction,PrimitiveConjunction,PrimitiveConjunction,PrimitiveConjunction,PrimitiveConjunction,PrimitiveConjunction,PrimitiveConjunction,PrimitiveConjunction,PrimitiveConjunction,PrimitiveAdverb,PrimitiveConjunction,PrimitiveConjunction,PrimitiveConjunction,PrimitiveConjunction,PrimitiveConjunction,PrimitiveConjunction,PrimitiveConjunction,PrimitiveConjunction,PrimitiveConjunction,PrimitiveConjunction,VerbDefinition,Copula,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,NounDefinition,Copula,PrimitiveAdverb,PrimitiveConjunction,PrimitiveConjunction,PrimitiveConjunction,PrimitiveAdverb,PrimitiveConjunction,PrimitiveConjunction,PrimitiveConjunction,PrimitiveConjunction,PrimitiveConjunction,PrimitiveConjunction,PrimitiveConjunction,PrimitiveConjunction,PrimitiveAdverb,PrimitiveConjunction,PrimitiveConjunction,NounDefinition,Copula,PrimitiveNoun,PrimitiveNoun,VerbDefinition,Copula,PrimitiveVerb,PrimitiveAdverb,PrimitiveConjunction,PrimitiveVerb,PrimitiveVerb,PrimitiveAdverb,PrimitiveConjunction,PrimitiveVerb,VerbDefinition,Copula,PrimitiveVerb,PrimitiveConjunction,Number,Parenthesized("(",PrimitiveVerb,PrimitiveConjunction,Number,")"),Number,PrimitiveConjunction,Number,Number,PrimitiveConjunction,PrimitiveVerb,Parenthesized("(",PrimitiveVerb,PrimitiveConjunction,PrimitiveVerb,")"),PrimitiveConjunction,Number,Number,NounDefinition,Copula,Number,NounDefinition,Copula,Number)
+
+# Strings
+
+a=: 'Hello, World!'
+b=: 'It''s a doubled quote'
+c=: ''
+d=: 'NB. =: {{ }} if. do.'
+e=: 'one';'two';'three'
+f=: 'unterminated
+g=: 1
+h=: {{)nA noun on one line}}
+i=: {{)n
+A noun over
+several lines
+}}
+j=: 'x' , {{)nText}} , 'y'
+
+==>
+
+Program(NounDefinition,Copula,String,NounDefinition,Copula,String,NounDefinition,Copula,String,NounDefinition,Copula,String,NounDefinition,Copula,String,PrimitiveVerb,String,PrimitiveVerb,String,NounDefinition,Copula,String,NounDefinition,Copula,Number,NounDefinition,Copula,DirectNoun(DirectNounOpen,DirectText,"}}"),NounDefinition,Copula,DirectNoun(DirectNounOpen,DirectText,"}}"),NounDefinition,Copula,String,PrimitiveVerb,DirectNoun(DirectNounOpen,DirectText,"}}"),PrimitiveVerb,String)
