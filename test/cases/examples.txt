@@ -1,0 +1,309 @@
+# All your base
+
+NB. define rebase_conj as a conjunction:
+NB.   u is the output base
+NB.   v is the input base
+NB. It produces a verb that takes the digits and return the results
+NB. for invalid inputs as defined in the exercise it will not output an error or empty
+NB. but follows the rule for `#.`:
+NB.   for (`input_base=2` and `digits= 1 2 3`)
+NB.   => #. 1 2 3
+NB.   => (1 * 2^2) + (2 * 2^1) + (2 * 2^0) 
+NB.   => 11
+
+
+rebase=: monad define
+  'input_base digits output_base'=. y                            NB. splits inputs and assing to its proper name
+  
+  valid_bases  =. input_base *.&(2&<:) output_base
+  valid_digits =. input_base *./@:(0&<:@:] , >) digits
+
+  if. (valid_bases *. valid_digits) do.                   
+    output_base {{ [: u&#.^:_1 v&#. }} input_base digits         NB. if all inputs are valid converts the digits    
+  else.
+    0$0                                                          NB. else returns `0$0` (empty)
+  end. 
+)
+
+==>
+
+Program(Comment,Comment,Comment,Comment,Comment,Comment,Comment,Comment,Comment,Comment,VerbDefinition,Copula,Explicit(ExplicitOpen,String,Copula,Argument,Comment,NounDefinition,Copula,Name,PrimitiveVerb,PrimitiveConjunction,Parenthesized("(",Number,PrimitiveConjunction,PrimitiveVerb,")"),Name,NounDefinition,Copula,Name,PrimitiveVerb,PrimitiveAdverb,PrimitiveConjunction,Parenthesized("(",Number,PrimitiveConjunction,PrimitiveVerb,PrimitiveConjunction,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,")"),Name,Block(BlockOpen,Parenthesized("(",Name,PrimitiveVerb,Name,")"),BlockMiddle,Name,Direct(DirectOpen,PrimitiveVerb,Argument,PrimitiveConjunction,PrimitiveVerb,PrimitiveConjunction,Number,Argument,PrimitiveConjunction,PrimitiveVerb,"}}"),Name,Name,Comment,BlockMiddle,Number,PrimitiveVerb,Number,Comment,BlockClose),ExplicitClose))
+
+# Bob test
+
+load 'bob.ijs'
+
+bob_test_20_ignore=: 1 NB. Change this value to 0 to run this test
+test_bob_test_20  =: monad define
+  Description=: 'alternate silence'
+
+
+  NB. heyBob=. '										'
+  NB. expected=. 'Fine. Be that way!'
+  assert 'Fine. Be that way!' =&> response '										'
+)
+
+bob_test_21_ignore=: 1 NB. Change this value to 0 to run this test
+test_bob_test_21  =: monad define
+  Description=: 'multiple line question'
+
+
+  NB. heyBob=. 0 : 0
+NB. Does this cryogenic chamber make me look fat?
+NB. No.
+NB.)
+  NB. expected=. 'Whatever.'
+  assert 'Whatever.' =&> response {{)n
+Does this cryogenic chamber make me look fat?
+No.
+}}
+)
+
+bob_test_22_ignore=: 1 NB. Change this value to 0 to run this test
+
+==>
+
+Program(VerbName,String,NounDefinition,Copula,Number,Comment,VerbDefinition,Copula,Explicit(ExplicitOpen,NounDefinition,Copula,String,Comment,Comment,VerbName,String,PrimitiveVerb,PrimitiveConjunction,PrimitiveVerb,Name,String,ExplicitClose),NounDefinition,Copula,Number,Comment,VerbDefinition,Copula,Explicit(ExplicitOpen,NounDefinition,Copula,String,Comment,Comment,Comment,Comment,Comment,VerbName,String,PrimitiveVerb,PrimitiveConjunction,PrimitiveVerb,Name,DirectNoun(DirectNounOpen,DirectText,"}}"),ExplicitClose),NounDefinition,Copula,Number,Comment)
+
+# Food chain
+
+NB. Adapted from this approach: https://exercism.org/tracks/scala/exercises/food-chain/approaches/move-complexity-to-data
+recite=:{{)m
+  's e'=. y
+  mask=. 1 (s + i. >: e - s)} 9#0
+  LF joinstring mask # verses
+}}
+
+backwash=: {{)d
+  's e'=. y
+  joinstring (e - s) {. s }. (<;.2 x)
+}}
+
+fly=:{{)nI know an old lady who swallowed a fly.
+I don't know why she swallowed the fly. Perhaps she'll die.
+}}
+
+spider=:{{)nI know an old lady who swallowed a spider.
+It wriggled and jiggled and tickled inside her.
+She swallowed the spider to catch the fly.
+}} , fly backwash 1 2
+
+bird=:{{)nI know an old lady who swallowed a bird.
+How absurd to swallow a bird!
+She swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her.
+}} , spider backwash 2 4
+
+cat=:{{)nI know an old lady who swallowed a cat.
+Imagine that, to swallow a cat!
+She swallowed the cat to catch the bird.
+}} , bird backwash 2 5
+
+dog=:{{)nI know an old lady who swallowed a dog.
+What a hog, to swallow a dog!
+She swallowed the dog to catch the cat.
+}} , cat backwash 2 6
+
+goat=:{{)nI know an old lady who swallowed a goat.
+Just opened her throat and swallowed a goat!
+She swallowed the goat to catch the dog.
+}} , dog backwash 2 7
+
+cow=:{{)nI know an old lady who swallowed a cow.
+I don't know how she swallowed a cow!
+She swallowed the cow to catch the goat.
+}} , goat backwash 2 8
+
+horse=:{{)nI know an old lady who swallowed a horse.
+She's dead, of course!
+}}
+
+verses=: '';fly;spider;bird;cat;dog;goat;cow;horse
+
+==>
+
+Program(Comment,VerbDefinition,Copula,Direct(DirectOpen,String,Copula,Argument,NounDefinition,Copula,Number,Parenthesized("(",Name,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,Name,PrimitiveVerb,Name,")"),PrimitiveAdverb,Number,PrimitiveVerb,Number,Name,VerbName,Name,PrimitiveVerb,Name,"}}"),VerbDefinition,Copula,Direct(DirectOpen,String,Copula,Argument,VerbName,Parenthesized("(",Name,PrimitiveVerb,Name,")"),PrimitiveVerb,Name,PrimitiveVerb,Parenthesized("(",PrimitiveVerb,PrimitiveConjunction,Number,Argument,")"),"}}"),NounDefinition,Copula,DirectNoun(DirectNounOpen,DirectText,"}}"),NounDefinition,Copula,DirectNoun(DirectNounOpen,DirectText,"}}"),PrimitiveVerb,Name,VerbName,Number,Number,NounDefinition,Copula,DirectNoun(DirectNounOpen,DirectText,"}}"),PrimitiveVerb,Name,VerbName,Number,Number,NounDefinition,Copula,DirectNoun(DirectNounOpen,DirectText,"}}"),PrimitiveVerb,Name,VerbName,Number,Number,NounDefinition,Copula,DirectNoun(DirectNounOpen,DirectText,"}}"),PrimitiveVerb,Name,VerbName,Number,Number,NounDefinition,Copula,DirectNoun(DirectNounOpen,DirectText,"}}"),PrimitiveVerb,Name,VerbName,Number,Number,NounDefinition,Copula,DirectNoun(DirectNounOpen,DirectText,"}}"),PrimitiveVerb,Name,VerbName,Number,Number,NounDefinition,Copula,DirectNoun(DirectNounOpen,DirectText,"}}"),NounDefinition,Copula,String,PrimitiveVerb,Name,PrimitiveVerb,Name,PrimitiveVerb,Name,PrimitiveVerb,Name,PrimitiveVerb,Name,PrimitiveVerb,Name,PrimitiveVerb,Name,PrimitiveVerb,Name)
+
+# Minesweeper
+
+annotate=: {{
+  if. *./ 1&>: $y do.
+    ] y
+  elseif. 1 = {.$y do.
+    board_1_x_n y
+  elseif. 1 ={:$y do.
+    board_1_x_n&.|: y
+  elseif. 2 2 -: $ y do.
+    board_2_x_2 y
+  elseif. 3 2 -: $ y do.
+    board_ge_2_x_2&.|: y
+  else.
+    board_ge_2_x_2 y
+  end.
+}}
+
+board_ge_2_x_2=: {{
+  bomb      =. '*'"_
+  bomb_next =. ":@{:
+  clear     =. ' '"_
+  shape  =. $ y
+  matrix =. ' *'&i. y
+  count  =. +/^:_ every
+  is_bomb        =. '*'"_^:(1 -: {.) each
+  are_bombs_next =. ":@{:^:(0 -: {.) each
+  no_bombs       =. ' '"_^:(0 0&-:) each
+
+  x_center           =. 1 1 ,: 3 3 
+  x_corners          =. (shape - 2) ,: 2 2
+  x_horiz_boundaries =. (1,~  ({. shape) - 2) ,: 2 3
+  x_vert_boundaries  =. (1,  ({: shape) - 2) ,: 3 2 
+
+  center           =. count x_center <;._3 matrix
+  corners          =. count x_corners <;._3 matrix
+  horiz_boundaries =. count x_horiz_boundaries <;._3 matrix
+  vert_boundaries  =. count x_vert_boundaries <;._3 matrix
+  
+  fst_row              =. ({.{.corners), ({.horiz_boundaries), ({:{.corners)
+  lst_row              =. ({.{:corners), ({:horiz_boundaries), ({:{:corners)
+  'left_col right_col' =. ,. each <"1 |: vert_boundaries
+  middle_rows          =. left_col ,. center ,. right_col
+  
+  sectors_count =. fst_row , middle_rows , lst_row
+
+  board         =. matrix <@,"0 sectors_count
+
+
+  ;"1 is_bomb are_bombs_next no_bombs board
+}}
+
+board_2_x_2=:{{
+  bombs     =. +/^:_ ' *'&i. y
+
+  ;"1 ":@bombs"_^:([: -. '*'&-: +. ' '&-: *. bombs = 0"_) each y
+}}
+
+board_1_x_n=: {{
+  matrix =. ' *'&i. y
+  count  =. +/^:_ every
+  is_bomb        =. '*'"_^:(1 -: {.) each
+  are_bombs_next =. ":@{:^:(0 -: {.) each
+  no_bombs       =. ' '"_^:(0 0&-:) each
+  center =. count (1 1,:1 3) <;._3 matrix
+  corners=. count ((1, ({:$y) - 2 ) ,: 1 2) <;._3 matrix
+
+  sectors_count=. ({.{.corners),. center,. ({:{.corners)
+  board         =. matrix <@,"0 sectors_count
+
+  ;"1 is_bomb are_bombs_next no_bombs board
+}}
+
+==>
+
+Program(VerbDefinition,Copula,Direct(DirectOpen,Block(BlockOpen,PrimitiveVerb,PrimitiveAdverb,Number,PrimitiveConjunction,PrimitiveVerb,PrimitiveVerb,Argument,BlockMiddle,PrimitiveVerb,Argument,BlockMiddle,Number,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,Argument,BlockMiddle,Name,Argument,BlockMiddle,Number,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,Argument,BlockMiddle,Name,PrimitiveConjunction,PrimitiveVerb,Argument,BlockMiddle,Number,Number,PrimitiveVerb,PrimitiveVerb,Argument,BlockMiddle,Name,Argument,BlockMiddle,Number,Number,PrimitiveVerb,PrimitiveVerb,Argument,BlockMiddle,Name,PrimitiveConjunction,PrimitiveVerb,Argument,BlockMiddle,Name,Argument,BlockClose),"}}"),VerbDefinition,Copula,Direct(DirectOpen,VerbDefinition,Copula,String,PrimitiveConjunction,Number,VerbDefinition,Copula,PrimitiveVerb,PrimitiveConjunction,PrimitiveVerb,VerbDefinition,Copula,String,PrimitiveConjunction,Number,NounDefinition,Copula,PrimitiveVerb,Argument,NounDefinition,Copula,String,PrimitiveConjunction,PrimitiveVerb,Argument,VerbDefinition,Copula,PrimitiveVerb,PrimitiveAdverb,PrimitiveConjunction,Number,AdverbName,VerbDefinition,Copula,String,PrimitiveConjunction,Number,PrimitiveConjunction,Parenthesized("(",Number,PrimitiveVerb,PrimitiveVerb,")"),AdverbName,VerbDefinition,Copula,PrimitiveVerb,PrimitiveConjunction,PrimitiveVerb,PrimitiveConjunction,Parenthesized("(",Number,PrimitiveVerb,PrimitiveVerb,")"),AdverbName,VerbDefinition,Copula,String,PrimitiveConjunction,Number,PrimitiveConjunction,Parenthesized("(",Number,Number,PrimitiveConjunction,PrimitiveVerb,")"),AdverbName,NounDefinition,Copula,Number,Number,PrimitiveVerb,Number,Number,NounDefinition,Copula,Parenthesized("(",Name,PrimitiveVerb,Number,")"),PrimitiveVerb,Number,Number,NounDefinition,Copula,Parenthesized("(",Number,PrimitiveVerb,PrimitiveAdverb,Parenthesized("(",PrimitiveVerb,Name,")"),PrimitiveVerb,Number,")"),PrimitiveVerb,Number,Number,NounDefinition,Copula,Parenthesized("(",Number,PrimitiveVerb,Parenthesized("(",PrimitiveVerb,Name,")"),PrimitiveVerb,Number,")"),PrimitiveVerb,Number,Number,NounDefinition,Copula,VerbName,Name,PrimitiveVerb,PrimitiveConjunction,Number,Name,NounDefinition,Copula,VerbName,Name,PrimitiveVerb,PrimitiveConjunction,Number,Name,NounDefinition,Copula,VerbName,Name,PrimitiveVerb,PrimitiveConjunction,Number,Name,NounDefinition,Copula,VerbName,Name,PrimitiveVerb,PrimitiveConjunction,Number,Name,NounDefinition,Copula,Parenthesized("(",PrimitiveVerb,PrimitiveVerb,Name,")"),PrimitiveVerb,Parenthesized("(",PrimitiveVerb,Name,")"),PrimitiveVerb,Parenthesized("(",PrimitiveVerb,PrimitiveVerb,Name,")"),NounDefinition,Copula,Parenthesized("(",PrimitiveVerb,PrimitiveVerb,Name,")"),PrimitiveVerb,Parenthesized("(",PrimitiveVerb,Name,")"),PrimitiveVerb,Parenthesized("(",PrimitiveVerb,PrimitiveVerb,Name,")"),String,Copula,PrimitiveVerb,AdverbName,PrimitiveVerb,PrimitiveConjunction,Number,PrimitiveVerb,Name,NounDefinition,Copula,Name,PrimitiveVerb,Name,PrimitiveVerb,Name,NounDefinition,Copula,Name,PrimitiveVerb,Name,PrimitiveVerb,Name,NounDefinition,Copula,Name,PrimitiveVerb,PrimitiveConjunction,PrimitiveVerb,PrimitiveConjunction,Number,Name,PrimitiveVerb,PrimitiveConjunction,Number,VerbName,VerbName,VerbName,Name,"}}"),VerbDefinition,Copula,Direct(DirectOpen,NounDefinition,Copula,PrimitiveVerb,PrimitiveAdverb,PrimitiveConjunction,Number,String,PrimitiveConjunction,PrimitiveVerb,Argument,PrimitiveVerb,PrimitiveConjunction,Number,PrimitiveVerb,PrimitiveConjunction,Name,PrimitiveConjunction,Number,PrimitiveConjunction,Parenthesized("(",PrimitiveVerb,PrimitiveVerb,String,PrimitiveConjunction,PrimitiveVerb,PrimitiveVerb,String,PrimitiveConjunction,PrimitiveVerb,PrimitiveVerb,Name,PrimitiveVerb,Number,PrimitiveConjunction,Number,")"),AdverbName,Argument,"}}"),VerbDefinition,Copula,Direct(DirectOpen,NounDefinition,Copula,String,PrimitiveConjunction,PrimitiveVerb,Argument,VerbDefinition,Copula,PrimitiveVerb,PrimitiveAdverb,PrimitiveConjunction,Number,AdverbName,VerbDefinition,Copula,String,PrimitiveConjunction,Number,PrimitiveConjunction,Parenthesized("(",Number,PrimitiveVerb,PrimitiveVerb,")"),AdverbName,VerbDefinition,Copula,PrimitiveVerb,PrimitiveConjunction,PrimitiveVerb,PrimitiveConjunction,Parenthesized("(",Number,PrimitiveVerb,PrimitiveVerb,")"),AdverbName,VerbDefinition,Copula,String,PrimitiveConjunction,Number,PrimitiveConjunction,Parenthesized("(",Number,Number,PrimitiveConjunction,PrimitiveVerb,")"),AdverbName,NounDefinition,Copula,VerbName,Parenthesized("(",Number,Number,PrimitiveVerb,Number,Number,")"),PrimitiveVerb,PrimitiveConjunction,Number,Name,NounDefinition,Copula,VerbName,Parenthesized("(",Parenthesized("(",Number,PrimitiveVerb,Parenthesized("(",PrimitiveVerb,PrimitiveVerb,Argument,")"),PrimitiveVerb,Number,")"),PrimitiveVerb,Number,Number,")"),PrimitiveVerb,PrimitiveConjunction,Number,Name,NounDefinition,Copula,Parenthesized("(",PrimitiveVerb,PrimitiveVerb,Name,")"),PrimitiveVerb,Name,PrimitiveVerb,Parenthesized("(",PrimitiveVerb,PrimitiveVerb,Name,")"),NounDefinition,Copula,Name,PrimitiveVerb,PrimitiveConjunction,PrimitiveVerb,PrimitiveConjunction,Number,Name,PrimitiveVerb,PrimitiveConjunction,Number,VerbName,VerbName,VerbName,Name,"}}"))
+
+# Robot simulator
+
+cocurrent 'robot'
+
+directions=: ;:'north east south west'
+moves=: (]`>:"0)`(>:`]"0)`(]`<:"0)`(<:`]"0) 
+
+create=:3 : 0
+  'position direction'=: y
+
+  L=: {{ direction=: (directions {~ 4 | [: <: directions&i.)&.< x }}
+
+  R=: {{ direction=: (directions {~ 4 | [: >: directions&i.)&.< x }}
+
+  A=: {{ position=: (moves @. (directions i. <x)) y }}
+
+  move=: {{ for_i. y do. direction i~ position end. '' }}
+
+  ''
+)
+
+destroy=:3 : 0
+  codestroy''
+)
+
+==>
+
+Program(VerbName,String,NounDefinition,Copula,PrimitiveVerb,String,NounDefinition,Copula,Parenthesized("(",PrimitiveVerb,PrimitiveConjunction,PrimitiveVerb,PrimitiveConjunction,Number,")"),PrimitiveConjunction,Parenthesized("(",PrimitiveVerb,PrimitiveConjunction,PrimitiveVerb,PrimitiveConjunction,Number,")"),PrimitiveConjunction,Parenthesized("(",PrimitiveVerb,PrimitiveConjunction,PrimitiveVerb,PrimitiveConjunction,Number,")"),PrimitiveConjunction,Parenthesized("(",PrimitiveVerb,PrimitiveConjunction,PrimitiveVerb,PrimitiveConjunction,Number,")"),VerbDefinition,Copula,Explicit(ExplicitOpen,String,Copula,Argument,VerbDefinition,Copula,Direct(DirectOpen,NounDefinition,Copula,Parenthesized("(",Name,PrimitiveVerb,PrimitiveAdverb,Number,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,Name,PrimitiveConjunction,PrimitiveVerb,")"),PrimitiveConjunction,PrimitiveVerb,Argument,"}}"),VerbDefinition,Copula,Direct(DirectOpen,NounDefinition,Copula,Parenthesized("(",Name,PrimitiveVerb,PrimitiveAdverb,Number,PrimitiveVerb,PrimitiveVerb,PrimitiveVerb,Name,PrimitiveConjunction,PrimitiveVerb,")"),PrimitiveConjunction,PrimitiveVerb,Argument,"}}"),VerbDefinition,Copula,Direct(DirectOpen,NounDefinition,Copula,Parenthesized("(",Name,PrimitiveConjunction,Parenthesized("(",Name,PrimitiveVerb,PrimitiveVerb,Argument,")"),")"),Argument,"}}"),VerbDefinition,Copula,Direct(DirectOpen,Block(BlockOpen,Argument,BlockMiddle,Name,Name,PrimitiveAdverb,Name,BlockClose),String,"}}"),String,ExplicitClose),VerbDefinition,Copula,Explicit(ExplicitOpen,VerbName,String,ExplicitClose))
+
+# Test exercise
+
+#! /opt/j9.5/bin/jconsole
+
+try_error=: 3 : 0
+  for_i. y do. 
+    test_name      =. > i
+    error_expected =. ( 5 }. test_name , '_expect')~
+    try.
+      0!:100 fputs test_name , (quote'')
+    catch.
+      errname=. > (<: 13!:11'') { 9!:8''
+      if. errname -.@-: error_expected do.
+        0 return.
+      end.
+    end.
+  end.
+  1 return.
+)
+
+main=: monad define
+  exercise_dir=. _1 { ARGV
+  1!:44 >exercise_dir
+  tests=. ('[a-zA-Z0-9[-]*]*[.]ijs'; '.meta/example.ijs') rxrplc 1!:1 <'test.ijs'     NB. Replace load directive for the tests
+  0!:0 tests                                                                          NB. load to put the tests in `nl`
+  before_all ''                                                                       NB. tests verbs depends on values setted at `before_all`
+  tests=. 'test_' nl 3                                                                NB. get defined tests from `nl`
+  errors=. ('test_'&,)each (_7&}.)each '_expect*' nl 0
+
+  if. 0-.@-:#errors do.
+    'expect_value expect_error'=. (tests e. errors) </. tests
+    test_values=. 0!:3 fputs (,&(quote''))every expect_value
+    test_errors=. try_error expect_error
+    exit -.(test_values *. test_errors)
+  else.
+    exit -. 0!:3 fputs (,&(quote''))every tests
+  end.
+
+)
+
+main''
+
+==>
+
+Program(Shebang,VerbDefinition,Copula,Explicit(ExplicitOpen,Block(BlockOpen,Argument,BlockMiddle,NounDefinition,Copula,PrimitiveVerb,Name,VerbDefinition,Copula,Parenthesized("(",Number,PrimitiveVerb,Name,PrimitiveVerb,String,")"),PrimitiveAdverb,Block(BlockOpen,Number,PrimitiveConjunction,Number,VerbName,Name,PrimitiveVerb,Parenthesized("(",VerbName,String,")"),BlockMiddle,NounDefinition,Copula,PrimitiveVerb,Parenthesized("(",PrimitiveVerb,Number,PrimitiveConjunction,Number,String,")"),PrimitiveVerb,Number,PrimitiveConjunction,Number,String,Block(BlockOpen,Name,PrimitiveVerb,PrimitiveConjunction,PrimitiveVerb,VerbName,BlockMiddle,Number,Keyword,BlockClose),BlockClose),BlockClose),Number,Keyword,ExplicitClose),VerbDefinition,Copula,Explicit(ExplicitOpen,NounDefinition,Copula,Number,PrimitiveVerb,Name,Number,PrimitiveConjunction,Number,PrimitiveVerb,Name,NounDefinition,Copula,Parenthesized("(",String,PrimitiveVerb,String,")"),VerbName,Number,PrimitiveConjunction,Number,PrimitiveVerb,String,Comment,Number,PrimitiveConjunction,Number,Name,Comment,Name,String,Comment,NounDefinition,Copula,String,VerbName,Number,Comment,NounDefinition,Copula,Parenthesized("(",String,PrimitiveConjunction,PrimitiveVerb,")"),AdverbName,Parenthesized("(",Number,PrimitiveConjunction,PrimitiveVerb,")"),AdverbName,String,VerbName,Number,Block(BlockOpen,Number,PrimitiveVerb,PrimitiveConjunction,PrimitiveVerb,PrimitiveVerb,Name,BlockMiddle,String,Copula,Parenthesized("(",Name,PrimitiveVerb,Name,")"),PrimitiveVerb,PrimitiveAdverb,Name,NounDefinition,Copula,Number,PrimitiveConjunction,Number,VerbName,Parenthesized("(",PrimitiveVerb,PrimitiveConjunction,Parenthesized("(",VerbName,String,")"),")"),AdverbName,Name,NounDefinition,Copula,VerbName,Name,VerbName,PrimitiveVerb,Parenthesized("(",Name,PrimitiveVerb,Name,")"),BlockMiddle,VerbName,PrimitiveVerb,Number,PrimitiveConjunction,Number,VerbName,Parenthesized("(",PrimitiveVerb,PrimitiveConjunction,Parenthesized("(",VerbName,String,")"),")"),AdverbName,Name,BlockClose),ExplicitClose),VerbName,String)
+
+# Test generator
+
+load 'tools/generator/test_class.ijs'
+
+0 : 0 
+  Usage
+  jconsole bin/test_generator.ijs absolut-path-to-canonical-data-json
+  OR
+  jconsole bin/test_generator.ijs slug-on-problem-specs-github
+
+  This script expects that the path `exercise/practice/{slug}` already exists
+)
+
+0 : 0 
+  unicode characters are printed as `char_number { a.`
+  extended integers are not handled properly
+)
+
+main=: monad define
+  slug=: > _1 { ARGV
+  c=: slug conew 'testwriter'
+  path=: < 'exercises/practice/', slug , '/test.ijs'
+  tests__c 1!:2 path
+  exit 0
+)
+
+
+main''
+
+==>
+
+Program(VerbName,String,ExplicitNoun(NounOpen,NounText,ExplicitClose),ExplicitNoun(NounOpen,NounText,ExplicitClose),VerbDefinition,Copula,Explicit(ExplicitOpen,NounDefinition,Copula,PrimitiveVerb,Number,PrimitiveVerb,Name,NounDefinition,Copula,Name,VerbName,String,NounDefinition,Copula,PrimitiveVerb,String,PrimitiveVerb,Name,PrimitiveVerb,String,Name,Number,PrimitiveConjunction,Number,Name,VerbName,Number,ExplicitClose),VerbName,String)

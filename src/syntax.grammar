@@ -30,6 +30,7 @@ item {
   Parenthesized |
   Explicit |
   ExplicitNoun |
+  Note |
   Direct |
   DirectNoun
 }
@@ -39,6 +40,8 @@ Parenthesized { "(" item* ")" }
 Explicit { ExplicitOpen body ExplicitClose }
 
 ExplicitNoun { NounOpen item* NounText ExplicitClose }
+
+Note { NoteOpen item* NounText ExplicitClose }
 
 Direct { DirectOpen body DirectClose }
 
@@ -62,6 +65,7 @@ DirectNoun { DirectNounOpen DirectText? DirectClose }
   Copula,
   ExplicitOpen,
   NounOpen,
+  NoteOpen,
   ExplicitClose,
   NounText,
   DirectOpen,

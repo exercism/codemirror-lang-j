@@ -30,6 +30,25 @@ a: , a.
 
 Program(PrimitiveNoun,PrimitiveVerb,PrimitiveNoun)
 
+# Indeterminate in a list of numbers
+
+f=: 1 _. 2 & +
+f 3
+
+==>
+
+Program(VerbDefinition,Copula,Number,Number,Number,PrimitiveConjunction,PrimitiveVerb,VerbName,Number)
+
+# Constant verbs
+
+g=: __:
+g 5
+h=: _:
+
+==>
+
+Program(VerbDefinition,Copula,PrimitiveVerb,VerbName,Number,VerbDefinition,Copula,PrimitiveVerb)
+
 # Comments
 
 NB. a comment

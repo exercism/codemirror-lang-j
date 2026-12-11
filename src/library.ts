@@ -2,11 +2,11 @@ import { PartOfSpeech } from "./words";
 
 // The names that J's standard library defines in the `z` locale, which every
 // locale can see. The lists come from `system/main/stdlib.ijs` and `regex.ijs`
-// in J 9.8.
+// in J 9.8. J itself sets `ARGV` when it starts.
 
 const names: { [P in PartOfSpeech]: string } = {
-  N: `adverb AndroidLibPath BINPATH conjunction CR CRLF dbhelp Debug DEL dyad EAV EMPTY FF FHS IF64 IFBE
-    IFIOS IFJA IFJHS IFJNET IFQT IFRASPI IFUNIX IFWA64 IFWIN IFWINCE IFWINE IFWOW64 JB01 JBOXED JCHAR
+  N: `adverb AndroidLibPath ARGV BINPATH conjunction CR CRLF dbhelp Debug DEL dyad EAV EMPTY FF FHS IF64
+    IFBE IFIOS IFJA IFJHS IFJNET IFQT IFRASPI IFUNIX IFWA64 IFWIN IFWINCE IFWINE IFWOW64 JB01 JBOXED JCHAR
     JCHAR2 JCHAR4 JCMPX JFL JINT JLIB JPTR JSB JSIZES JSTR JSTR2 JSTR4 JTYPES JVERSION LF LF2 LIBFILE
     libjqt monad noun RUNJSCRIPT SZI TAB UNAME UNXLIB verb`,
   V: `abspath AND anddf android_getdisplaymetrics andunzip apply assert bind boxopen boxxopen break bx

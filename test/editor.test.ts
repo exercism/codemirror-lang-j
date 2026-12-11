@@ -10,6 +10,7 @@ import { j, jLanguage } from "../dist/index.js";
 
 const probe = tagHighlighter([
   { tag: t.lineComment, class: "comment" },
+  { tag: t.blockComment, class: "note" },
   { tag: t.string, class: "string" },
   { tag: t.number, class: "number" },
   { tag: t.atom, class: "atom" },
@@ -79,6 +80,15 @@ test("a name is tagged as a definition where it is assigned", () => {
   expect(classes("fly=: {{)nI know\n}}")["I know\n"]).toBe("string");
 });
 
+test("the whole of a note is tagged as a comment", () => {
+  const code = "Note 'about'\nFree text\n)";
+  expect(classes(code)).toEqual({ [code]: "note" });
+});
+
+test("indeterminate is tagged as a number", () => {
+  expect(classes("a=: 1 _. 2")["_."]).toBe("number");
+});
+
 function indentAt(code: string) {
   const pos = code.indexOf("‸");
   const doc = code.slice(0, pos) + code.slice(pos + 1);
@@ -99,10 +109,10 @@ test("the lines of a definition or block are indented and its closing line is no
 });
 
 test("definitions, blocks and text fold", () => {
-  const code = "f=: monad define\n  y\n)\ng=: {{\n  y\n}}\nh=: {{\n  if. y do.\n    1\n  end.\n}}\nt=: 0 : 0\ntext\n)\n";
+  const code = "f=: monad define\n  y\n)\ng=: {{\n  y\n}}\nh=: {{\n  if. y do.\n    1\n  end.\n}}\nt=: 0 : 0\ntext\n)\nNote 'n'\ntext\n)\n";
   const state = EditorState.create({ doc: code, extensions: [j()] });
   ensureSyntaxTree(state, code.length, 5000);
   const s = state.update({}).state;
-  for (const line of [1, 4, 7, 8, 12]) expect(foldable(s, s.doc.line(line).from, s.doc.line(line).to)).not.toBeNull();
+  for (const line of [1, 4, 7, 8, 12, 15]) expect(foldable(s, s.doc.line(line).from, s.doc.line(line).to)).not.toBeNull();
   expect(foldable(s, s.doc.line(1).from, s.doc.line(1).to)).toEqual({ from: 16, to: 20 });
 });

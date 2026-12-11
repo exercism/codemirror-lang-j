@@ -47,7 +47,7 @@ Free text (here
 
 ==>
 
-Program(ExplicitNoun(NounOpen,String,NounText,ExplicitClose))
+Program(Note(NoteOpen,String,NounText,ExplicitClose))
 
 # Direct definition
 

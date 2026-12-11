@@ -86,6 +86,7 @@ test("the name being typed is not offered as itself", async () => {
 test("names from the standard library are offered", async () => {
   await offers("x=: to‸", "toupper", "tolower");
   await offers("x=: e‸", "each", "every", "echo");
+  await offers("x=: AR‸", "ARGV");
   const options = await optionsAt("x=: each‸");
   expect(options.find((o) => o.label == "each")?.detail).toBe("adverb");
 });
@@ -113,4 +114,5 @@ test("nothing is offered in strings, comments, numbers and text", async () => {
   expect(await labelsAt("e3=: 1\n1e3‸")).toEqual([]);
   expect(await labelsAt("total=: 0\nx=: 0 : 0\nto‸\n)")).toEqual([]);
   expect(await labelsAt("total=: 0\nx=: {{)nto‸}}")).toEqual([]);
+  expect(await labelsAt("total=: 0\nNote 'n'\nto‸\n)")).toEqual([]);
 });
